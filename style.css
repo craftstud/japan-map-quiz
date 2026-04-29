@@ -1,0 +1,409 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  background: #fff;
+  color: #222;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* タイトル */
+.title-screen-bg {
+  position: relative;
+  min-height: 100vh;
+  background-image: url("image/title_bg.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.title-screen-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.35);
+  z-index: 1;
+}
+
+.title-screen-bg h1 {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-size: clamp(60px, 8vw, 120px);
+  font-weight: 900;
+  font-family: "Arial Black", "Yu Gothic", sans-serif;
+  color: #111;
+  text-shadow:
+    -2px -2px 0 #fff,
+     2px -2px 0 #fff,
+    -2px  2px 0 #fff,
+     2px  2px 0 #fff,
+     4px  4px 8px rgba(0,0,0,0.25);
+}
+
+#start-button {
+  position: relative;
+  z-index: 2;
+}
+
+/* 背景 */
+.game-bg {
+  min-height: 100vh;
+  background-image: url("image/game_bg.png");
+  background-size: cover;
+  background-position: center;
+  padding: 20px;
+}
+
+/* ボタン */
+.main-button {
+  border: none;
+  background: #2f6fe4;
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+  padding: 14px 34px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.main-button:hover {
+  background: #245cc0;
+}
+
+.main-button.wide {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.main-button.small {
+  font-size: 18px;
+  padding: 10px 18px;
+}
+
+/* レイアウト */
+.game-layout,
+.result-layout {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  justify-content: center;
+}
+
+.map-area {
+  flex: 0 0 62%;
+  display: flex;
+  justify-content: center;
+}
+
+.answer-area {
+  flex: 0 0 35%;
+  min-width: 360px;
+  background: #fff;
+  border: 2px solid #ddd;
+  border-radius: 14px;
+  padding: 18px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.answer-area h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+#answer-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+}
+
+#result-answer-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+}
+
+.rule-text {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #555;
+}
+
+/* 地図 */
+.map-box {
+  position: relative;
+  width: min(66vw, 880px);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.map-box:active {
+  cursor: grabbing;
+}
+
+.result-layout .map-box {
+  width: min(63vw, 850px);
+}
+
+/* 拡大・移動対象 */
+.map-inner {
+  position: absolute;
+  left: -15%;
+  top: -15%;
+  width: 130%;
+  height: 130%;
+  transform: translate(0px, 0px);
+  transform-origin: center center;
+}
+
+.base-map,
+.color-layer,
+.number-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.base-map {
+  z-index: 1;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.color-layer {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.number-layer {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pref-color {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: 100% 100%;
+}
+
+.pref-color.active {
+  background: #e53935;
+  opacity: 0.82;
+}
+
+.pref-color.correct {
+  background: #e53935;
+  opacity: 1;
+}
+
+.pref-number {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid #000;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* 解答欄 */
+.answer-row {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 7px;
+  min-height: 38px;
+}
+
+.number-circle {
+  width: 34px;
+  height: 34px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  background: #fff;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.answer-input {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 17px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+}
+
+.answer-input:focus {
+  outline: none;
+  border-color: #2f6fe4;
+  box-shadow: 0 0 0 3px rgba(47,111,228,0.18);
+}
+
+/* 結果 */
+.score-box {
+  position: absolute;
+  left: 57%;
+  top: 66%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255,255,255,0.92);
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 2px solid #ddd;
+  pointer-events: auto;
+}
+
+#score-text {
+  font-size: 42px;
+  font-weight: bold;
+  color: #d32f2f;
+  white-space: nowrap;
+}
+
+.result-answer-area {
+  flex: 0 0 460px;
+}
+
+.result-row {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+  min-height: 42px;
+}
+
+.result-text-box {
+  font-size: 17px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+}
+
+.user-answer.wrong {
+  text-decoration: line-through;
+  text-decoration-color: #e53935;
+  text-decoration-thickness: 3px;
+}
+
+.correct-answer {
+  color: #e53935;
+  font-weight: bold;
+  margin-left: 10px;
+  white-space: nowrap;
+}
+
+.correct-mark {
+  color: #e53935;
+  font-weight: bold;
+}
+
+.title-note {
+  position: fixed;
+  left: 8px;
+  bottom: 4px;
+  z-index: 50;
+  margin: 0;
+  font-size: 12px;
+  color: #444;
+  background: rgba(255,255,255,0.78);
+  padding: 3px 8px;
+  border-radius: 5px;
+  line-height: 1.4;
+}
+
+/* 小さい画面 */
+@media (max-width: 1100px) {
+  .game-layout,
+  .result-layout {
+    flex-direction: column;
+  }
+
+  .map-box,
+  .result-layout .map-box {
+    width: min(96vw, 850px);
+  }
+
+  .answer-area,
+  .result-answer-area {
+    width: 100%;
+    flex: none;
+    max-height: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .pref-number {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .score-box {
+    left: 44%;
+    top: 70%;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #score-text {
+    font-size: 28px;
+  }
+
+  .main-button {
+    font-size: 18px;
+  }
+
+  
+
+}

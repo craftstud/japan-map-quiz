@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>都道府県わかる？</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<section id="title-screen" class="screen active">
+  <div class="title-screen-bg">
+    <h1>都道府県わかる？</h1>
+    <button id="start-button" class="main-button">開始</button>
+    <p class="title-note">※国土地理院地図を参考に作成。湖沼は記載していません。</p>
+  </div>
+</section>
+
+<section id="game-screen" class="screen">
+  <div class="game-bg">
+    <div class="game-layout">
+      <div class="map-area">
+        <div id="game-map" class="map-box">
+          <div id="game-map-inner" class="map-inner">
+            <img src="image/map_base.png" class="base-map" alt="日本地図">
+            <div id="game-color-layer" class="color-layer"></div>
+            <div id="game-number-layer" class="number-layer"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-area">
+        <h2>解答欄</h2>
+        <p class="rule-text">都・道・府・県までふくめた正式な漢字で入力してください。</p>
+        <div id="answer-list"></div>
+        <button id="check-button" class="main-button wide">答え合わせ</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="result-screen" class="screen">
+  <div class="game-bg">
+    <div class="result-layout">
+      <div class="map-area">
+        <div id="result-map" class="map-box">
+          <div id="result-map-inner" class="map-inner">
+            <img src="image/map_base.png" class="base-map" alt="日本地図">
+            <div id="result-color-layer" class="color-layer"></div>
+            <div id="result-number-layer" class="number-layer"></div>
+          </div>
+
+          <div class="score-box">
+            <span id="score-text">0/47</span>
+            <button id="back-button" class="main-button small">タイトルに戻る</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="answer-area result-answer-area">
+        <h2>判定結果</h2>
+        <div id="result-answer-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
